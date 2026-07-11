@@ -55,6 +55,26 @@ def delete_student():
     else:
        print("Student not found!")
 
+def update_student():
+    name = input("Enter name to update: ")
+    marks = int(input("Enter marks to update:"))
+
+    result = students.update_one(
+    {"name": name},           
+    {"$set": {"marks": marks}}  
+    )
+    if result.modified_count > 0:  
+       print("Updated successfully!")
+    else:
+       print("Student not found!")
+
+def sort_student():
+    sorted_students = students.find().sort("marks",reverse = True)
+
+    for student in sorted_students:
+        print(f"Name: {student['name']} | Marks: {student['marks']}")
+    
+     
 
 while True :
 
@@ -64,7 +84,9 @@ while True :
     print("2. View Students")
     print("3.Search Student")
     print("4. Delete Student")
-    print("5.Exit")
+    print("5. Update Student")
+    print("6. View by Marks (High to Low)")
+    print("7.Exit")
 
     choice = input("Enter your choice :" )
 
@@ -81,6 +103,12 @@ while True :
         delete_student()
 
     elif choice == "5":
+        update_student()
+
+    elif choice == "6":
+        sort_student()
+
+    elif choice == "7":
         print("Exit")
         break
 
